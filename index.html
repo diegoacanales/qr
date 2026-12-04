@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liga corta y QR</title>
+<style>
+  :root { --tinta:#1c2430; --suave:#5b6675; --linea:#d5dbe3; --fondo:#f5f7fa; --acento:#0b5cad; --error:#b3261e; --aviso:#7a5200; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--tinta); background:var(--fondo); line-height:1.45; }
+  main { max-width: 620px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  .sub { color:var(--suave); margin: 0 0 22px; }
+  form, .resultado { background:#fff; border:1px solid var(--linea); border-radius:12px; padding:20px; }
+  label { display:block; font-weight:600; margin: 16px 0 6px; }
+  label:first-child { margin-top:0; }
+  .opcional { font-weight:400; color:var(--suave); }
+  input[type=text], input[type=url] { width:100%; font-size:1.05rem; padding:11px 12px; border:1px solid #aab3c0; border-radius:8px; color:var(--tinta); background:#fff; }
+  input:focus { outline:3px solid #b9d6f5; border-color:var(--acento); }
+  .ayuda { font-size:.9rem; color:var(--suave); margin:5px 0 0; }
+  .prefijo { display:flex; align-items:center; gap:6px; }
+  .prefijo span { color:var(--suave); white-space:nowrap; }
+  button { font:inherit; font-weight:600; border-radius:8px; border:1px solid var(--acento); padding:11px 18px; cursor:pointer; }
+  button.principal { background:var(--acento); color:#fff; width:100%; margin-top:20px; font-size:1.05rem; }
+  button.secundario { background:#fff; color:var(--acento); }
+  button:disabled { opacity:.6; cursor:wait; }
+  .mensaje { margin:14px 0 0; padding:10px 12px; border-radius:8px; font-size:.95rem; }
+  .mensaje.error { background:#fdecea; color:var(--error); }
+  .mensaje.aviso { background:#fff4d6; color:var(--aviso); }
+  .resultado { margin-top:20px; }
+  .resultado h2 { font-size:1.1rem; margin:0 0 8px; }
+  .liga { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:18px; }
+  .liga a { font-size:1.2rem; font-weight:600; color:var(--acento); word-break:break-all; }
+  canvas { display:block; width:100%; max-width:360px; height:auto; margin: 0 auto 16px; border:1px solid var(--linea); border-radius:6px; }
+  .centro { text-align:center; }
+  footer { color:var(--suave); font-size:.85rem; margin-top:26px; }
+  footer a { color:inherit; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Liga corta y QR</h1>
+  <p class="sub">Pega una liga y obtén una versión corta y su código QR para imprimir o proyectar.</p>
+
+  <form id="forma" novalidate>
+    <label for="liga">Liga que quieres compartir</label>
+    <input id="liga" type="url" inputmode="url" placeholder="https://docs.google.com/forms/..." autocomplete="off" autofocus>
+
+    <label for="nombre">¿Para qué es? <span class="opcional">(opcional)</span></label>
+    <input id="nombre" type="text" placeholder="Autoevaluación EC1016" autocomplete="off" maxlength="60">
+    <p class="ayuda">Aparece como título debajo del QR y en el nombre del archivo.</p>
+
+    <label for="final">Final de la liga corta <span class="opcional">(opcional)</span></label>
+    <div class="prefijo"><span>is.gd/</span><input id="final" type="text" placeholder="autoeval_ec1016" autocomplete="off" maxlength="40"></div>
+    <p class="ayuda">De 5 a 30 letras o números. Si lo dejas vacío, se asigna uno al azar.</p>
+
+    <button class="principal" id="crear" type="submit">Crear liga corta y QR</button>
+    <div id="mensaje" class="mensaje" role="alert" hidden></div>
+  </form>
+
+  <section class="resultado" id="resultado" hidden aria-live="polite">
+    <h2 id="tituloLiga">Tu liga corta</h2>
+    <div class="liga">
+      <a id="corta" href="#" target="_blank" rel="noopener"></a>
+      <button class="secundario" id="copiar" type="button">Copiar</button>
+    </div>
+    <canvas id="lienzo" width="10" height="10" aria-label="Código QR"></canvas>
+    <div class="centro"><button class="secundario" id="descargar" type="button">Descargar QR</button></div>
+    <p class="ayuda centro">Escanea el código con tu celular antes de imprimirlo, para confirmar que abre lo que esperas.</p>
+  </section>
+
+  <footer>
+    La liga corta se crea con <a href="https://is.gd" target="_blank" rel="noopener">is.gd</a> y no se puede cambiar ni borrar después. El código QR se dibuja en tu navegador con <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">qrcode-generator</a> (licencia MIT) y no caduca. <a href="https://github.com/diegoacanales/qr" target="_blank" rel="noopener">Código fuente</a>.
+  </footer>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

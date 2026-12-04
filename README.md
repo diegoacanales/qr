@@ -1,8 +1,18 @@
 # QR
 
-Script para Mac que acorta una liga con TinyURL y genera su código QR en PNG. No requiere instalar nada: usa solo programas que ya vienen en macOS.
+Página y script para acortar una liga y generar su código QR en PNG.
 
-## Instalación
+## Página web
+
+Abre https://diegoacanales.github.io/qr/ en cualquier navegador (Mac, Windows o celular). Pega la liga, escribe para qué es y descarga el QR. No requiere cuenta ni instalar nada.
+
+La liga corta se crea con is.gd. El QR se dibuja en el navegador con la librería qrcode-generator de Kazuhiko Arase (licencia MIT, copia en la carpeta vendor).
+
+## Script para Mac
+
+Hace lo mismo desde Terminal, con TinyURL. Usa solo programas que ya vienen en macOS.
+
+### Instalación
 
 Abre Terminal, pega esta línea y da Enter:
 
@@ -12,7 +22,7 @@ curl -fsSL https://raw.githubusercontent.com/diegoacanales/qr/main/qr.command -o
 
 Queda un archivo QR.command en tu Escritorio.
 
-## Uso
+### Uso
 
 1. Copia la liga que quieres compartir.
 2. Da doble clic en QR.command.
