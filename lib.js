@@ -1,4 +1,4 @@
-// Funciones sin interfaz: validar, acortar con is.gd y nombrar el archivo.
+// Funciones sin interfaz: validar, acortar con TinyURL y nombrar el archivo.
 (function (raiz) {
   function limpiarLiga(texto) {
     var t = (texto || '').trim();
@@ -10,12 +10,12 @@
     return { liga: t };
   }
 
-  // is.gd acepta de 5 a 30 caracteres: letras, números y guion bajo.
+  // TinyURL acepta letras, números y guion; aquí se piden de 5 a 30 caracteres.
   function limpiarFinal(texto) {
     var t = (texto || '').trim();
     if (!t) return { final: '' };
     t = t.normalize('NFD').replace(/[̀-ͯ]/g, '');
-    t = t.replace(/[\s\-]+/g, '_').replace(/[^A-Za-z0-9_]/g, '');
+    t = t.replace(/[\s_\-]+/g, '-').replace(/[^A-Za-z0-9\-]/g, '').replace(/^-+|-+$/g, '');
     if (t.length < 5) return { error: 'El final de la liga necesita al menos 5 letras o números.' };
     if (t.length > 30) return { error: 'El final de la liga puede tener como máximo 30 caracteres.' };
     return { final: t };
@@ -30,15 +30,18 @@
     return 'QR ' + t + '.png';
   }
 
+  var PUENTE = 'https://qr-acortar.vercel.app/api/acortar';
+
   // Devuelve {corta} o {error, tipo}: tipo 'liga', 'final' o 'servicio'.
   function acortar(liga, final) {
-    var url = 'https://is.gd/create.php?format=json&url=' + encodeURIComponent(liga);
-    if (final) url += '&shorturl=' + encodeURIComponent(final);
+    // El navegador no puede llamar a TinyURL directo; PUENTE hace la llamada.
+    var url = PUENTE + '?url=' + encodeURIComponent(liga);
+    if (final) url += '&final=' + encodeURIComponent(final);
     return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && d.shorturl) return { corta: d.shorturl };
-      var c = d && d.errorcode;
-      if (c === 1) return { tipo: 'liga', error: 'El acortador no aceptó esa liga. Revisa que esté completa.' };
-      if (c === 2) return { tipo: 'final', error: 'Ese final ya está ocupado o no es válido. Prueba con otro, por ejemplo agregando tu materia o el año.' };
+      if (d && d.corta) return { corta: d.corta };
+      var c = d && d.tipo;
+      if (c === 'liga') return { tipo: 'liga', error: 'El acortador no aceptó esa liga. Revisa que esté completa.' };
+      if (c === 'final') return { tipo: 'final', error: 'Ese final ya está ocupado o no es válido. Prueba con otro, por ejemplo agregando tu materia o el año.' };
       return { tipo: 'servicio', error: 'El acortador no está disponible en este momento.' };
     }).catch(function () {
       return { tipo: 'servicio', error: 'No se pudo conectar con el acortador.' };

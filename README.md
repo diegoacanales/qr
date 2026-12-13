@@ -6,7 +6,7 @@ Página y script para acortar una liga y generar su código QR en PNG.
 
 Abre https://diegoacanales.github.io/qr/ en cualquier navegador (Mac, Windows o celular). Pega la liga, escribe para qué es y descarga el QR. No requiere cuenta ni instalar nada.
 
-La liga corta se crea con is.gd. El QR se dibuja en el navegador con la librería qrcode-generator de Kazuhiko Arase (licencia MIT, copia en la carpeta vendor).
+La liga corta se crea con TinyURL, por medio de una función pequeña en Vercel (qr-acortar) que hace la llamada, porque TinyURL no acepta llamadas directas desde el navegador. El QR se dibuja en el navegador con la librería qrcode-generator de Kazuhiko Arase (licencia MIT, copia en la carpeta vendor).
 
 ## Script para Mac
 
